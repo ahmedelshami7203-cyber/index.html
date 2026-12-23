@@ -24,12 +24,14 @@ body {
 
 .screen {
   min-height: 100vh;
+  width: 100%;
   display: none;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 25px 16px;
   position: relative;
+  text-align: center;
 }
 
 .screen.active {
@@ -42,6 +44,7 @@ body {
   width: 100%;
   max-width: 550px;
   margin: auto;
+  text-align: center;
 }
 
 h1 {
@@ -49,11 +52,13 @@ h1 {
   font-size: 34px;
   margin: 15px 0;
   text-shadow: 0 0 20px #ffb45c;
+  text-align: center;
 }
 
 p {
   line-height: 2;
   font-size: 19px;
+  text-align: center;
 }
 
 button {
@@ -111,6 +116,8 @@ input {
   from { opacity: .25; transform: scale(.7); }
   to { opacity: 1; transform: scale(1.3); }
 }
+
+/* النجوم والكوكب */
 
 .orbit-area {
   width: min(90vw, 390px);
@@ -194,7 +201,8 @@ input {
   to { filter: brightness(1.5); }
 }
 
-/* الرسائل */
+/* نافذة الرسائل */
+
 .modal {
   position: fixed;
   inset: 0;
@@ -220,28 +228,38 @@ input {
   max-height: 85vh;
   overflow-y: auto;
   box-shadow: 0 0 35px #bd536d;
-  text-align: center;
-}
-
-.message-box p {
-  font-size: 20px;
-  line-height: 2.1;
-  overflow-wrap: break-word;
-  text-align: center;
+  margin: auto;
+  text-align: center !important;
+  direction: rtl;
 }
 
 .message-box h2 {
   color: #ffdb9f;
   margin-bottom: 18px;
-  font-size: 24px;
+  font-size: 25px;
+  text-align: center !important;
+  width: 100%;
 }
 
-/* الفيديو */
+.message-box p {
+  font-size: 20px;
+  line-height: 2.1;
+  text-align: center !important;
+  direction: rtl;
+  width: 100%;
+  margin: auto;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+/* فيديو النهاية */
+
 #finalPhoto {
   display: block;
   width: 85%;
-  max-width: 300px;
-  max-height: 36vh;
+  max-width: 290px;
+  max-height: 32vh;
+  height: auto;
   object-fit: contain;
   border-radius: 20px;
   border: 2px solid #e9bd86;
@@ -250,36 +268,31 @@ input {
   background: #08050c;
 }
 
-/* شاشة النهاية */
+/* رسالة النهاية */
+
 #ending .content {
   max-width: 480px;
-}
-
-#ending h1 {
-  font-size: 36px;
-  margin-bottom: 10px;
-}
-
-#ending > .content > p {
-  font-size: 20px;
+  text-align: center;
 }
 
 .final-message {
+  width: 100%;
   background: rgba(92, 25, 50, .65);
   border: 1px solid rgba(255, 218, 167, .5);
   border-radius: 22px;
   padding: 25px 20px;
   line-height: 2.3;
-  font-size: 19px;
+  font-size: 20px;
   margin: 18px auto;
-  max-width: 460px;
-  text-align: center;
+  text-align: center !important;
+  direction: rtl;
   box-shadow: 0 0 20px rgba(189, 83, 109, .3);
+  overflow-wrap: anywhere;
 }
 
 .final-message strong {
   color: #ffdb9f;
-  font-size: 23px;
+  font-size: 24px;
 }
 
 .heart {
@@ -296,13 +309,14 @@ input {
   color: #f2c9bc;
   font-size: 15px;
   margin-top: 12px;
+  text-align: center;
 }
 
 @media (max-width: 400px) {
   h1 { font-size: 29px; }
-  .message-box p { font-size: 18px; }
+  .message-box p { font-size: 19px; }
   .final-message { font-size: 18px; }
-  #finalPhoto { max-width: 260px; }
+  #finalPhoto { max-width: 250px; }
 }
 </style>
 </head>
@@ -312,6 +326,7 @@ input {
 <div class="stars-bg" id="backgroundStars"></div>
 
 <!-- شاشة البداية -->
+
 <section class="screen active" id="welcome">
   <div class="content">
     <div class="rose">🌹</div>
@@ -327,6 +342,7 @@ input {
 </section>
 
 <!-- شاشة النجوم -->
+
 <section class="screen" id="universe">
   <div class="content">
     <h1>عالمي أنت ♥</h1>
@@ -340,19 +356,23 @@ input {
     </div>
 
     <p id="progress">فتحت 0 من 11 نجمة ✨</p>
+
     <button id="endingButton" style="display:none" onclick="showEnding()">
       افتح آخر مفاجأة ♥
     </button>
   </div>
 </section>
 
-<!-- شاشة النهاية -->
+<!-- شاشة النهاية: فيديو واحد فقط -->
+
 <section class="screen" id="ending">
   <div class="content">
+
     <h1>Our Forever ♥</h1>
 
     <video id="finalPhoto" controls playsinline preload="metadata">
       <source src="bcbe3591ca6035376d3735a4d81c4c4e.mp4" type="video/mp4">
+      متصفحك لا يدعم تشغيل الفيديو.
     </video>
 
     <p>وأخيرًا وصلت لآخر نجمة ..</p>
@@ -371,10 +391,12 @@ input {
 
     <div class="heart">♥️</div>
     <p>Forever & Always</p>
+
   </div>
 </section>
 
 <!-- نافذة الرسائل -->
+
 <div class="modal" id="messageModal">
   <div class="message-box">
     <h2 id="messageTitle">رسالة ليك ♥</h2>
@@ -428,7 +450,10 @@ function showScreen(id) {
   document.querySelectorAll(".screen").forEach(s => {
     s.classList.remove("active");
   });
+
   document.getElementById(id).classList.add("active");
+
+  window.scrollTo(0, 0);
 }
 
 function createStars() {
@@ -444,6 +469,7 @@ function createStars() {
 
   positions.forEach((pos, i) => {
     const star = document.createElement("button");
+
     star.className = "star";
     star.innerText = symbols[i];
     star.style.left = pos[0] + "%";
@@ -490,12 +516,14 @@ function createBackgroundStars() {
 
   for (let i = 0; i < 65; i++) {
     const star = document.createElement("span");
+
     star.className = "twinkle";
     star.innerText = ["✦", "·", "✧", "⋆"][i % 4];
     star.style.left = Math.random() * 100 + "%";
     star.style.top = Math.random() * 100 + "%";
     star.style.fontSize = (8 + Math.random() * 14) + "px";
     star.style.animationDelay = Math.random() * 3 + "s";
+
     bg.appendChild(star);
   }
 }
