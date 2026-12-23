@@ -315,7 +315,9 @@ input {
     <h1>Our Forever ♥</h1>
     <p>وأخيرًا وصلت لآخر نجمة ..</p>
 
-    <img id="finalPhoto" src="us.jpg" alt="صورتنا سوا">
+    <video id="finalPhoto" controls playsinline>
+  <source src="اسم-الفيديو.mp4" type="video/mp4">
+</video>
 
     <div class="final-message">
       نفسي لما تبص للنجوم دي وتقرأ اللي فيها تعرف أنا قد إيه بحبك وهتفضل أنت دايمًا اختياري الأول والأخير.
