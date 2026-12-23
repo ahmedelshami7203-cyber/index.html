@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -35,6 +36,14 @@ body {
   display: flex;
 }
 
+.content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 550px;
+  margin: auto;
+}
+
 h1 {
   color: #f5d6a5;
   font-size: 34px;
@@ -44,7 +53,7 @@ h1 {
 
 p {
   line-height: 2;
-  font-size: 17px;
+  font-size: 19px;
 }
 
 button {
@@ -103,13 +112,6 @@ input {
   to { opacity: 1; transform: scale(1.3); }
 }
 
-.content {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 550px;
-}
-
 .orbit-area {
   width: min(90vw, 390px);
   height: min(90vw, 390px);
@@ -124,8 +126,7 @@ input {
   width: 125px;
   height: 125px;
   border-radius: 50%;
-  background:
-    radial-gradient(circle at 30% 25%, #f9c3a0, #a63d58 40%, #421329 75%);
+  background: radial-gradient(circle at 30% 25%, #f9c3a0, #a63d58 40%, #421329 75%);
   box-shadow: 0 0 25px #ff9a9a, 0 0 65px #b52e59;
   position: relative;
   z-index: 2;
@@ -157,7 +158,6 @@ input {
   width: 340px;
   height: 340px;
   animation-duration: 27s;
-  transform: rotate(55deg);
 }
 
 @keyframes rotate {
@@ -194,6 +194,7 @@ input {
   to { filter: brightness(1.5); }
 }
 
+/* الرسائل */
 .modal {
   position: fixed;
   inset: 0;
@@ -213,48 +214,78 @@ input {
   background: linear-gradient(145deg, #5c1932, #220d1b);
   border: 1px solid #e8bb7b;
   border-radius: 25px;
-  padding: 28px 20px;
+  padding: 30px 22px;
   width: 100%;
   max-width: 420px;
   max-height: 85vh;
   overflow-y: auto;
   box-shadow: 0 0 35px #bd536d;
+  text-align: center;
 }
 
 .message-box p {
-  font-size: 18px;
+  font-size: 20px;
   line-height: 2.1;
   overflow-wrap: break-word;
+  text-align: center;
 }
 
 .message-box h2 {
   color: #ffdb9f;
   margin-bottom: 18px;
+  font-size: 24px;
 }
 
-#finalPhoto 
-  width: 100%;
-  max-width: 390px;
-  max-height: 55vh;
+/* الفيديو */
+#finalPhoto {
+  display: block;
+  width: 85%;
+  max-width: 300px;
+  max-height: 36vh;
   object-fit: contain;
   border-radius: 20px;
   border: 2px solid #e9bd86;
   box-shadow: 0 0 25px #e9a2a7, 0 0 50px #a72b50;
-  margin: 20px auto;
+  margin: 18px auto;
+  background: #08050c;
+}
+
+/* شاشة النهاية */
+#ending .content {
+  max-width: 480px;
+}
+
+#ending h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+#ending > .content > p {
+  font-size: 20px;
 }
 
 .final-message {
-  background: rgba(92, 25, 50, .55);
+  background: rgba(92, 25, 50, .65);
   border: 1px solid rgba(255, 218, 167, .5);
   border-radius: 22px;
-  padding: 23px 18px;
-  line-height: 2.2;
-  font-size: 17px;
+  padding: 25px 20px;
+  line-height: 2.3;
+  font-size: 19px;
+  margin: 18px auto;
+  max-width: 460px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(189, 83, 109, .3);
+}
+
+.final-message strong {
+  color: #ffdb9f;
+  font-size: 23px;
 }
 
 .heart {
-  font-size: 48px;
+  font-size: 45px;
   animation: heartbeat 1.2s infinite;
+  margin-top: 8px;
 }
 
 @keyframes heartbeat {
@@ -263,10 +294,16 @@ input {
 
 .small {
   color: #f2c9bc;
-  font-size: 14px;
+  font-size: 15px;
   margin-top: 12px;
 }
 
+@media (max-width: 400px) {
+  h1 { font-size: 29px; }
+  .message-box p { font-size: 18px; }
+  .final-message { font-size: 18px; }
+  #finalPhoto { max-width: 260px; }
+}
 </style>
 </head>
 
@@ -313,14 +350,12 @@ input {
 <section class="screen" id="ending">
   <div class="content">
     <h1>Our Forever ♥</h1>
-    <video id="finalPhoto" controls playsinline preload="metadata">
-  <source src="bcbe3591ca6035376d3735a4d81c4c4e.mp4" type="video/mp4">
-</video>
-<p>وأخيرًا وصلت لآخر نجمة ..</p>
 
-    <video id="finalPhoto" controls playsinline>
-  <source src="اسم-الفيديو.mp4" type="video/mp4">
-</video>
+    <video id="finalPhoto" controls playsinline preload="metadata">
+      <source src="bcbe3591ca6035376d3735a4d81c4c4e.mp4" type="video/mp4">
+    </video>
+
+    <p>وأخيرًا وصلت لآخر نجمة ..</p>
 
     <div class="final-message">
       نفسي لما تبص للنجوم دي وتقرأ اللي فيها تعرف أنا قد إيه بحبك وهتفضل أنت دايمًا اختياري الأول والأخير.
