@@ -232,7 +232,7 @@ input {
   margin-bottom: 18px;
 }
 
-#finalPhoto {
+#finalPhoto 
   width: 100%;
   max-width: 390px;
   max-height: 55vh;
@@ -313,7 +313,10 @@ input {
 <section class="screen" id="ending">
   <div class="content">
     <h1>Our Forever ♥</h1>
-    <p>وأخيرًا وصلت لآخر نجمة ..</p>
+    <video id="finalPhoto" controls playsinline preload="metadata">
+  <source src="bcbe3591ca6035376d3735a4d81c4c4e.mp4" type="video/mp4">
+</video>
+<p>وأخيرًا وصلت لآخر نجمة ..</p>
 
     <video id="finalPhoto" controls playsinline>
   <source src="اسم-الفيديو.mp4" type="video/mp4">
