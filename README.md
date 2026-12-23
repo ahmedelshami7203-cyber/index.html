@@ -229,7 +229,11 @@ input {
   overflow-y: auto;
   box-shadow: 0 0 35px #bd536d;
   margin: auto;
-  text-align: center !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   direction: rtl;
 }
 
@@ -237,21 +241,22 @@ input {
   color: #ffdb9f;
   margin-bottom: 18px;
   font-size: 25px;
-  text-align: center !important;
+  text-align: center;
   width: 100%;
 }
 
-.message-box p {
+#messageText {
+  display: block;
+  width: 100%;
   font-size: 20px;
-  line-height: 2.1;
+  line-height: 2.2;
   text-align: center !important;
   direction: rtl;
-  width: 100%;
-  margin: auto;
-  overflow-wrap: anywhere;
-  white-space: normal;
+  unicode-bidi: plaintext;
+  margin: 0 auto;
+  padding: 0;
+  overflow-wrap: break-word;
 }
-
 /* فيديو النهاية */
 
 #finalPhoto {
