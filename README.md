@@ -1,346 +1,346 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>For Ahmed ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ahmed ♥</title>
 
 <style>
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
+  font-family: Tahoma, Arial, sans-serif;
+  background: radial-gradient(circle at top, #501326, #190914 55%, #08050c);
+  color: #fff1e8;
   min-height: 100vh;
   overflow-x: hidden;
-  background:
-    radial-gradient(ellipse at 50% 15%, #65172b 0%, transparent 42%),
-    linear-gradient(160deg,#100208,#350817,#17030b);
-  color: #ffe5dc;
-  font-family: Tahoma, sans-serif;
   text-align: center;
 }
 
-#sky {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(2px 2px at 15% 20%,white 50%,transparent),
-    radial-gradient(2px 2px at 80% 25%,#ffb8a2 50%,transparent),
-    radial-gradient(2px 2px at 40% 70%,white 50%,transparent),
-    radial-gradient(2px 2px at 90% 85%,#ffb8a2 50%,transparent);
-  background-size: 170px 170px;
-  animation: skyGlow 4s infinite alternate;
-}
-
-@keyframes skyGlow {
-  from {opacity:.4}
-  to {opacity:1}
-}
-
-.container {
+.screen {
+  min-height: 100vh;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 16px;
   position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 600px;
-  margin: auto;
-  padding: 25px 16px 50px;
 }
 
-.moon {
-  width: 105px;
-  height: 105px;
-  margin: 20px auto 25px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%,#fff0d5,#e9ad83);
-  box-shadow: 0 0 30px #ff9b76,0 0 85px #b42e48;
+.screen.active {
+  display: flex;
 }
 
 h1 {
-  color: #ffc2a9;
-  font-family: Georgia,serif;
-  font-size: clamp(34px,8vw,46px);
-  direction: ltr;
-  text-shadow: 0 0 18px #f45c61;
+  color: #f5d6a5;
+  font-size: 34px;
+  margin: 15px 0;
+  text-shadow: 0 0 20px #ffb45c;
 }
 
-.subtitle {
-  color: #f6c8bd;
-  font-size: 17px;
+p {
   line-height: 2;
-  margin: 20px 0 30px;
-}
-
-input {
-  display: block;
-  width: 100%;
-  max-width: 380px;
-  margin: 20px auto;
-  padding: 16px;
-  border-radius: 40px;
-  border: 1px solid #e99a8d;
-  background: #260813;
-  color: white;
-  text-align: center;
   font-size: 17px;
-  outline: none;
 }
 
 button {
-  cursor: pointer;
-  font-family: inherit;
-}
-
-.enter {
-  padding: 14px 45px;
-  border: 1px solid #ffb3a0;
-  border-radius: 40px;
+  border: 1px solid #e8b978;
+  background: linear-gradient(135deg, #8b1e39, #4b1028);
   color: white;
-  background: linear-gradient(120deg,#9d1737,#510c24);
-  font-size: 18px;
-  box-shadow: 0 0 22px #b42b48;
+  border-radius: 30px;
+  padding: 13px 30px;
+  font-size: 17px;
+  cursor: pointer;
+  margin-top: 20px;
+  box-shadow: 0 0 18px #b94a65;
 }
 
-#error {
-  color: #ffaaa5;
+input {
+  background: #fff8f2;
+  border: 1px solid #e9bd86;
+  border-radius: 25px;
+  padding: 13px;
+  text-align: center;
+  font-size: 17px;
+  width: 230px;
+  margin-top: 20px;
+  outline: none;
 }
 
-#starsArea {
-  display: none;
-  padding-top: 15px;
+.rose {
+  font-size: 40px;
+  margin: 15px;
+  filter: drop-shadow(0 0 12px #ff496c);
 }
 
-.instructions {
-  line-height: 2;
-  color: #f3c5b8;
+.moon {
+  font-size: 75px;
+  filter: drop-shadow(0 0 25px #ffe3a1);
+  margin: 15px;
 }
 
-#stars {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 20px 8px;
-  max-width: 390px;
-  margin: 40px auto 20px;
-  direction: ltr;
+.stars-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.twinkle {
+  position: absolute;
+  color: #ffe5a6;
+  animation: twinkle 2s infinite alternate;
+  text-shadow: 0 0 12px #fff, 0 0 25px #ffbd62;
+}
+
+@keyframes twinkle {
+  from { opacity: .25; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.3); }
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 550px;
+}
+
+.orbit-area {
+  width: min(90vw, 390px);
+  height: min(90vw, 390px);
+  position: relative;
+  margin: 15px auto 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.planet {
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 25%, #f9c3a0, #a63d58 40%, #421329 75%);
+  box-shadow: 0 0 25px #ff9a9a, 0 0 65px #b52e59;
+  position: relative;
+  z-index: 2;
+}
+
+.planet::after {
+  content: "";
+  position: absolute;
+  width: 175px;
+  height: 48px;
+  border: 3px solid #f2c77d;
+  border-radius: 50%;
+  left: -28px;
+  top: 39px;
+  transform: rotate(-25deg);
+  box-shadow: 0 0 15px #ffcb78;
+}
+
+.orbit {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border: 1px solid rgba(255, 210, 145, .4);
+  border-radius: 50%;
+  animation: rotate 18s linear infinite;
+}
+
+.orbit.two {
+  width: 340px;
+  height: 340px;
+  animation-duration: 27s;
+  transform: rotate(55deg);
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .star {
-  min-height: 85px;
-  border: none;
-  background: transparent;
-  color: #ffb69b;
-  font-size: 42px;
-  text-shadow: 0 0 10px #ff514f,0 0 25px #c42a46;
-  animation: starFloat 2.5s ease-in-out infinite alternate;
-}
-
-.star:nth-child(3n) {
-  color: #ffe0a9;
-  font-size: 34px;
-  animation-delay: .7s;
-}
-
-.star:nth-child(2n) {
-  font-size: 49px;
-  animation-delay: 1s;
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #ffe2a2;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff5ce, #d9a74e 55%, #783044);
+  color: #451326;
+  font-size: 23px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0 12px #ffdf91, 0 0 28px #f5a94f;
+  animation: starGlow 2s infinite alternate;
+  z-index: 4;
 }
 
 .star.opened {
-  color: #d7a66d;
-  text-shadow: 0 0 15px #e5bd80;
-  animation: none;
+  background: linear-gradient(135deg, #f6d9a0, #fff);
+  box-shadow: 0 0 20px white, 0 0 35px #ffce78;
 }
 
-@keyframes starFloat {
-  from {transform:translateY(4px) scale(.9);opacity:.65}
-  to {transform:translateY(-5px) scale(1.12);opacity:1}
+@keyframes starGlow {
+  from { filter: brightness(.8); }
+  to { filter: brightness(1.5); }
 }
 
-#counter {
-  color: #e9b9a9;
-  font-size: 14px;
-  margin-top: 25px;
-}
-
-/* نافذة الرسالة */
-
-#modal {
-  display: none;
+.modal {
   position: fixed;
   inset: 0;
-  z-index: 10;
-  width: 100%;
-  height: 100%;
-  padding: 16px;
-  background: rgba(12,2,8,.91);
+  background: rgba(5, 2, 8, .88);
+  display: none;
   align-items: center;
   justify-content: center;
-  overflow-y: auto;
+  padding: 18px;
+  z-index: 10;
 }
 
-.messageBox {
+.modal.show {
+  display: flex;
+}
+
+.message-box {
+  background: linear-gradient(145deg, #5c1932, #220d1b);
+  border: 1px solid #e8bb7b;
+  border-radius: 25px;
+  padding: 28px 20px;
   width: 100%;
   max-width: 420px;
   max-height: 85vh;
   overflow-y: auto;
-  overflow-wrap: anywhere;
-  padding: 28px 20px;
-  border: 1px solid #b84c62;
-  border-radius: 25px;
-  background: linear-gradient(145deg,#501323,#210711);
-  box-shadow: 0 0 35px #a52a48;
+  box-shadow: 0 0 35px #bd536d;
 }
 
-.messageTitle {
-  color: #ffb7a2;
-  font-size: 28px;
-}
-
-#messageText {
-  color: #ffe5dc;
+.message-box p {
   font-size: 18px;
   line-height: 2.1;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  word-break: normal;
-  text-align: center;
+  overflow-wrap: break-word;
 }
 
-.back {
-  padding: 13px 28px;
-  margin-top: 15px;
-  border: 1px solid #ef9b8e;
-  border-radius: 30px;
-  background: #801832;
-  color: white;
-  font-size: 16px;
+.message-box h2 {
+  color: #ffdb9f;
+  margin-bottom: 18px;
 }
 
-.rose {
-  position: fixed;
-  bottom: 12px;
-  font-size: 48px;
-  opacity: .8;
-  z-index: 0;
-  pointer-events: none;
+#finalPhoto {
+  width: 100%;
+  max-width: 390px;
+  max-height: 55vh;
+  object-fit: contain;
+  border-radius: 20px;
+  border: 2px solid #e9bd86;
+  box-shadow: 0 0 25px #e9a2a7, 0 0 50px #a72b50;
+  margin: 20px auto;
 }
 
-.leftRose {left: 5px}
-.rightRose {right: 5px}
-
-#ending {
-  display: none;
-  padding: 35px 5px;
+.final-message {
+  background: rgba(92, 25, 50, .55);
+  border: 1px solid rgba(255, 218, 167, .5);
+  border-radius: 22px;
+  padding: 23px 18px;
+  line-height: 2.2;
+  font-size: 17px;
 }
 
 .heart {
-  font-size: 100px;
-  color: #ff4058;
-  text-shadow: 0 0 30px red;
+  font-size: 48px;
   animation: heartbeat 1.2s infinite;
 }
 
 @keyframes heartbeat {
-  50% {transform:scale(1.2)}
+  50% { transform: scale(1.2); }
 }
 
-.finalText {
-  font-size: 20px;
-  line-height: 2;
-  color: #ffe0d4;
+.small {
+  color: #f2c9bc;
+  font-size: 14px;
+  margin-top: 12px;
 }
 
-@media(max-width:380px) {
-  #stars {gap:12px 4px}
-  .star {font-size:35px}
-  .messageBox {padding:24px 16px}
-}
 </style>
 </head>
 
 <body>
 
-<div id="sky"></div>
+<div class="stars-bg" id="backgroundStars"></div>
 
-<div class="rose leftRose">🌹</div>
-<div class="rose rightRose">🌹</div>
+<!-- شاشة البداية -->
+<section class="screen active" id="welcome">
+  <div class="content">
+    <div class="rose">🌹</div>
+    <div class="moon">🌙</div>
+    <h1>For Ahmed</h1>
+    <p>هناك أشياء جميلة تنتظرك ..</p>
+    <p>وهناك قلب يحبك أكثر مما تتخيل ♥</p>
+    <input type="password" id="password" placeholder="اكتب كلمة السر">
+    <br>
+    <button onclick="login()">افتح رسالتك ♥</button>
+    <p id="error" class="small"></p>
+  </div>
+</section>
 
-<div class="container">
+<!-- شاشة النجوم -->
+<section class="screen" id="universe">
+  <div class="content">
+    <h1>عالمي أنت ♥</h1>
+    <p>كل نجمة هنا جواها رسالة ليك ..</p>
+    <p class="small">افتح كل النجوم واكتشف المفاجأة ✨</p>
 
-  <div class="moon"></div>
+    <div class="orbit-area" id="orbitArea">
+      <div class="orbit"></div>
+      <div class="orbit two"></div>
+      <div class="planet"></div>
+    </div>
 
-  <div id="login">
-    <h1>For Ahmed ♡</h1>
-
-    <p class="subtitle">
-      هناك أشياء جميلة تنتظرك ..
-      <br>♥
-    </p>
-
-    <input
-      id="password"
-      type="password"
-      placeholder="أدخل كلمة السر ..."
-    >
-
-    <button class="enter" onclick="login()">
-      ♥ دخول
+    <p id="progress">فتحت 0 من 11 نجمة ✨</p>
+    <button id="endingButton" style="display:none" onclick="showEnding()">
+      افتح آخر مفاجأة ♥
     </button>
-
-    <p id="error"></p>
   </div>
+</section>
 
-  <div id="starsArea">
+<!-- شاشة النهاية -->
+<section class="screen" id="ending">
+  <div class="content">
+    <h1>Our Forever ♥</h1>
+    <p>وأخيرًا وصلت لآخر نجمة ..</p>
 
-    <h1>For My Favorite Person</h1>
+    <img id="finalPhoto" src="us.jpg" alt="صورتنا سوا">
 
-    <p class="instructions">
-      كل نجمة وراها رسالة ليك ..
-      <br>
-      اختار نجمة واكتشف اللي جواها ♥
-    </p>
+    <div class="final-message">
+      نفسي لما تبص للنجوم دي وتقرأ اللي فيها تعرف أنا قد إيه بحبك وهتفضل أنت دايمًا اختياري الأول والأخير.
 
-    <div id="stars"></div>
+      <br><br>
 
-    <p id="counter">فتحت 0 من 11 نجمة</p>
+      وفي آخر الحكاية مش عايزة غير إننا نكون وصلنا سوا وإيدينا في إيد بعض 🫂
 
+      <br><br>
+
+      <strong>بعشقك ♥️</strong>
+    </div>
+
+    <div class="heart">♥️</div>
+    <p>Forever & Always</p>
   </div>
+</section>
 
-  <div id="ending">
-
-    <div class="heart">♥</div>
-
-    <h2>أنا وأنت.. لسه لينا حكايات كتير مستنيانا</h2>
-
-    <p class="finalText">
-      يا أحمد، أحلى فصول حكايتنا لسه جاية.
-      <br>
-      ربنا يخليك ليا ونفضل دايمًا مع بعض ♥️
-    </p>
-
-    <div style="font-size:35px">🌹 ✨ 🌹</div>
-
-  </div>
-
-</div>
-
-<div id="modal">
-
-  <div class="messageBox">
-
-    <div class="messageTitle">✦ ♥ ✦</div>
-
+<!-- نافذة الرسائل -->
+<div class="modal" id="messageModal">
+  <div class="message-box">
+    <h2 id="messageTitle">رسالة ليك ♥</h2>
     <p id="messageText"></p>
-
-    <button class="back" onclick="closeMessage()">
-      ♥ رجوع للنجوم
-    </button>
-
+    <button onclick="closeMessage()">رجوع للنجوم ✨</button>
   </div>
-
 </div>
 
 <script>
@@ -371,62 +371,97 @@ const loveMessages = [
 "لما تتعب من الدنيا افتكر إن فيه حد نفسه يكون سبب في راحتك وابتسامتك، مش سبب في تعبك، بس بحبك ♥️"
 ];
 
-let opened = new Set();
+const openedStars = new Set();
 
 function login() {
-  const pass = document.getElementById("password").value;
+  const value = document.getElementById("password").value;
 
-  if (pass === secretPassword) {
-    document.getElementById("login").style.display = "none";
-    document.getElementById("starsArea").style.display = "block";
-    createStars();
+  if (value === secretPassword) {
+    showScreen("universe");
   } else {
     document.getElementById("error").innerText =
-      "كلمة السر مش صح، حاول تاني ❤️";
+      "الكلمة مش صح، جرب تاني يا حبيبي ♥";
   }
 }
 
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s => {
+    s.classList.remove("active");
+  });
+  document.getElementById(id).classList.add("active");
+}
+
 function createStars() {
-  const area = document.getElementById("stars");
+  const area = document.getElementById("orbitArea");
 
-  if (area.children.length) return;
+  const positions = [
+    [50, 1], [82, 10], [93, 43], [83, 79],
+    [50, 91], [14, 79], [2, 44], [15, 10],
+    [34, 23], [70, 25], [69, 67]
+  ];
 
-  const shapes = ["✦","✧","✶","✴","⋆","✵","★","✷","✹","✧","✦"];
+  const symbols = ["✦", "✧", "✶", "✴", "⋆", "✵", "★", "✷", "✹", "✧", "✦"];
 
-  loveMessages.forEach((message,index) => {
+  positions.forEach((pos, i) => {
     const star = document.createElement("button");
-
     star.className = "star";
-    star.innerHTML = shapes[index];
-    star.setAttribute("aria-label","الرسالة " + (index + 1));
+    star.innerText = symbols[i];
+    star.style.left = pos[0] + "%";
+    star.style.top = pos[1] + "%";
+    star.style.transform = "translate(-50%, -50%)";
+    star.style.animationDelay = (i * .2) + "s";
 
-    star.onclick = () => {
-      document.getElementById("messageText").innerText = message;
-      document.getElementById("modal").style.display = "flex";
-
-      opened.add(index);
-      star.classList.add("opened");
-
-      document.getElementById("counter").innerText =
-        "فتحت " + opened.size + " من 11 نجمة";
-    };
+    star.onclick = () => openMessage(i, star);
 
     area.appendChild(star);
   });
 }
 
-function closeMessage() {
-  document.getElementById("modal").style.display = "none";
+function openMessage(index, star) {
+  document.getElementById("messageTitle").innerText =
+    "النجمة رقم " + (index + 1) + " ♥";
 
-  if (opened.size === loveMessages.length) {
-    document.getElementById("starsArea").style.display = "none";
-    document.getElementById("ending").style.display = "block";
+  document.getElementById("messageText").innerText =
+    loveMessages[index];
+
+  document.getElementById("messageModal").classList.add("show");
+
+  openedStars.add(index);
+  star.classList.add("opened");
+
+  document.getElementById("progress").innerText =
+    "فتحت " + openedStars.size + " من 11 نجمة ✨";
+
+  if (openedStars.size === 11) {
+    document.getElementById("endingButton").style.display = "inline-block";
   }
 }
 
-document.getElementById("password").addEventListener("keydown", function(e) {
-  if (e.key === "Enter") login();
-});
+function closeMessage() {
+  document.getElementById("messageModal").classList.remove("show");
+}
+
+function showEnding() {
+  showScreen("ending");
+}
+
+function createBackgroundStars() {
+  const bg = document.getElementById("backgroundStars");
+
+  for (let i = 0; i < 65; i++) {
+    const star = document.createElement("span");
+    star.className = "twinkle";
+    star.innerText = ["✦", "·", "✧", "⋆"][i % 4];
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.fontSize = (8 + Math.random() * 14) + "px";
+    star.style.animationDelay = Math.random() * 3 + "s";
+    bg.appendChild(star);
+  }
+}
+
+createStars();
+createBackgroundStars();
 
 </script>
 
